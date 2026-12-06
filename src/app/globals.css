@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+:root {
+  /* Cabillo Brand Palette */
+  --cabillo-red: #D4332B;
+  --cabillo-maroon: #7a1712;
+  --cabillo-espresso: #241210;
+  --cabillo-ink: #170909;
+  --cabillo-cream: #FBF3EA;
+  --cabillo-white: #FFFFFF;
+  --cabillo-champagne: #C8A267;
+
+  /* Semantic Surface & Ink Defaults */
+  --background: var(--cabillo-cream);
+  --foreground: var(--cabillo-ink);
+
+  /* Signboard Soft Offset Shadows (echoing the Gorakshan Road fascia) */
+  --shadow-signboard:
+    0 3px 0 rgba(74, 14, 16, 0.34),
+    4px 10px 26px rgba(23, 9, 9, 0.28),
+    8px 18px 44px rgba(74, 14, 16, 0.22);
+  --shadow-signboard-sm:
+    0 2px 0 rgba(74, 14, 16, 0.3),
+    2px 6px 16px rgba(23, 9, 9, 0.22);
+}
+
+@theme inline {
+  /* Brand Colors */
+  --color-brand-red: var(--cabillo-red);
+  --color-brand-maroon: var(--cabillo-maroon);
+  --color-brand-ink: var(--cabillo-ink);
+  --color-brand-cream: var(--cabillo-cream);
+  --color-brand-white: var(--cabillo-white);
+  --color-brand-champagne: var(--cabillo-champagne);
+
+  /* Semantic Aliases */
+  --color-surface-red: var(--cabillo-red);
+  --color-surface-maroon: var(--cabillo-maroon);
+  --color-surface-cream: var(--cabillo-cream);
+  --color-ink: var(--cabillo-ink);
+  --color-accent-champagne: var(--cabillo-champagne);
+
+  /* Typography */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-hindi: var(--font-tiro-hindi), ui-serif, serif;
+
+  /* Tight Display Tracking */
+  --tracking-display: -0.035em;
+  --tracking-serif: -0.015em;
+}
+
+@layer base {
+  html {
+    background-color: var(--cabillo-cream);
+    color: var(--cabillo-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100%;
+    background-color: var(--cabillo-cream);
+    color: var(--cabillo-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--cabillo-red);
+    color: var(--cabillo-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cabillo-red);
+    outline-offset: 3px;
+  }
+
+  .section-red :focus-visible {
+    outline: 2px solid var(--cabillo-white);
+    outline-offset: 3px;
+  }
+}
+
+/* Lenis Smooth Scroll Integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Brand Typography Utilities */
+.cabillo-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
+
+.cabillo-signboard {
+  color: var(--cabillo-white);
+  text-shadow: var(--shadow-signboard);
+}
+
+.cabillo-signboard-sm {
+  color: var(--cabillo-white);
+  text-shadow: var(--shadow-signboard-sm);
+}
+
+.cabillo-serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.cabillo-hindi {
+  font-family: var(--font-hindi);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.cabillo-marquee-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--cabillo-red);
+}
+
+.group:hover .cabillo-marquee-text,
+.cabillo-marquee-text:hover,
+[data-touched="true"] .cabillo-marquee-text {
+  color: var(--cabillo-red);
+}
+
+@media (hover: none), (max-width: 767px) {
+  .cabillo-marquee-text {
+    color: var(--cabillo-red);
+  }
+}
+
+@media (max-width: 767px), (hover: none) {
+  .cabillo-marquee-text {
+    color: var(--cabillo-red);
+  }
+}
+
+/* Alternating Section Surfaces */
+.section-red {
+  background-color: var(--cabillo-red);
+  color: var(--cabillo-white);
+}
+
+.section-cream {
+  background-color: var(--cabillo-cream);
+  color: var(--cabillo-ink);
+}
+
+.section-maroon {
+  background-color: var(--cabillo-espresso);
+  color: var(--cabillo-cream);
+  transition: background-color 0.4s ease;
+}
+
+/* Warm Red-Tinted Duotone Image Hover Effect */
+.cabillo-duotone {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--cabillo-maroon);
+}
+
+.cabillo-duotone-img {
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cabillo-duotone:hover .cabillo-duotone-img,
+.cabillo-duotone:focus-within .cabillo-duotone-img {
+  will-change: transform;
+}
+
+.cabillo-duotone::before,
+.cabillo-duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Midtone / highlight warm red dye */
+.cabillo-duotone::before {
+  z-index: 1;
+  background-color: var(--cabillo-red);
+  mix-blend-mode: multiply;
+}
+
+/* Shadow lift into deep maroon */
+.cabillo-duotone::after {
+  z-index: 2;
+  background-color: var(--cabillo-maroon);
+  mix-blend-mode: lighten;
+}
+
+.cabillo-duotone:hover .cabillo-duotone-img,
+.cabillo-duotone:focus-within .cabillo-duotone-img {
+  transform: scale(1.03);
+  filter: grayscale(100%) contrast(1.1) brightness(1.03);
+}
+
+.cabillo-duotone-gallery:hover .cabillo-duotone-img,
+.cabillo-duotone-gallery:focus-within .cabillo-duotone-img {
+  transform: scale(1.06);
+}
+
+.cabillo-duotone:hover::before,
+.cabillo-duotone:focus-within::before {
+  opacity: 0.92;
+}
+
+.cabillo-duotone:hover::after,
+.cabillo-duotone:focus-within::after {
+  opacity: 0.42;
+}
+
+/* Desktop-only custom cursor suppression when active */
+@media (hover: hover) and (pointer: fine) {
+
+  html.cabillo-cursor-ready,
+  html.cabillo-cursor-ready * {
+    cursor: none !important;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  .cabillo-duotone-img,
+  .cabillo-duotone::before,
+  .cabillo-duotone::after {
+    transition: none;
+  }
+
+  .cabillo-duotone:hover .cabillo-duotone-img,
+  .cabillo-duotone:focus-within .cabillo-duotone-img {
+    transform: none;
+  }
+}
+
+/* Hero surface: deep signboard red with a soft glow behind the photo */
+.cabillo-hero-bg {
+  background-image:
+    radial-gradient(70% 45% at 50% 82%, rgba(236, 84, 70, 0.55) 0%, rgba(236, 84, 70, 0) 70%),
+    linear-gradient(165deg, #D4332B 0%, #B32620 55%, #8F1B16 100%);
+}
+
+@media (min-width: 1024px) {
+  .cabillo-hero-bg {
+    background-image:
+      radial-gradient(55% 80% at 80% 45%, rgba(236, 84, 70, 0.6) 0%, rgba(236, 84, 70, 0) 70%),
+      linear-gradient(160deg, #D4332B 0%, #B32620 55%, #8F1B16 100%);
+  }
+}
