@@ -11,6 +11,18 @@ import { CabilloImageFallback } from "@/components/ui/CabilloImageFallback";
 import { CloseIcon } from "@/components/ui/Icons";
 import { CABILLO_EASE, TALL_REPLAY_VIEWPORT } from "@/lib/motion";
 
+const LG_SPANS = [
+  "lg:row-span-2", // 1 tall
+  "",
+  "",
+  "lg:row-span-2", // 4 tall
+  "",
+  "",
+  "",
+  "",
+  "lg:col-span-2", // 9 wide
+];
+
 export function LookbookGallery({
   items,
 }: {
@@ -67,15 +79,15 @@ export function LookbookGallery({
   return (
     <>
       {/* Masonry Grid of 9 Mixed-Aspect Photos */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-4 lg:auto-rows-[clamp(170px,25vh,250px)]">
         {items.map((item, idx) => (
           <div
             key={item.id}
             className={`${
               items.length % 2 === 1 && idx === items.length - 1
-                ? "col-span-2 aspect-[16/9] lg:col-span-1 lg:aspect-square"
-                : "aspect-[4/5] lg:aspect-square"
-            }`}
+                ? "col-span-2 aspect-[16/9]"
+                : "aspect-[4/5]"
+            } lg:aspect-auto ${LG_SPANS[idx] ?? ""}`}
           >
             <motion.div
               initial={prefersReduced ? false : { y: 28, scale: 0.97 }}
